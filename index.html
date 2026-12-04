@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0e0f12">
+<meta name="description" content="A quiet space to collect vocabulary from books and podcasts.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LexiNovel">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
 <title>LexiNovel</title>
 <style>
 :root{color-scheme:dark;--bg:#0e0f12;--surface:#16181d;--surface2:#1d2027;--border:#2a2e37;--text:#e9e7e2;--muted:#9a9fa9;--gold:#d9b779;--green:#7fb89a;--danger:#d88787;--radius:16px}
@@ -15,7 +23,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer;min-height:44px;
 </head>
 <body>
 <div class="app" id="app">
-<header class="top"><div class="brand">Lexi<span>Novel</span></div><div class="top-actions"><button class="small ghost" id="globalSearchBtn">Search</button><button class="small" id="backupBtn">Backup</button></div></header>
+<header class="top"><div class="brand">Lexi<span>Novel</span></div><div class="top-actions"><button class="small ghost hidden" id="installBtn">Install</button><button class="small ghost" id="globalSearchBtn">Search</button><button class="small" id="backupBtn">Backup</button></div></header>
 <main id="view" aria-live="polite"></main>
 </div>
 <div id="overlay"></div><div id="toast" class="toast hidden" role="status"></div>
@@ -110,6 +118,11 @@ v.addEventListener('input',e=>{if(e.target.id==='sourceSearch'){wordQuery=e.targ
 }
 $('#globalSearchBtn').addEventListener('click',()=>renderGlobalSearch());$('#backupBtn').addEventListener('click',doBackup);
 $('#importFile').addEventListener('change',e=>{importData(e.target.files[0]);e.target.value=''});
+let installPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('#installBtn').classList.remove('hidden')});
+$('#installBtn').addEventListener('click',async()=>{if(!installPrompt){toast('Use Chrome menu → Install app or Add to Home screen.');return}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('#installBtn').classList.add('hidden')});
+window.addEventListener('appinstalled',()=>{installPrompt=null;$('#installBtn').classList.add('hidden');toast('LexiNovel installed.')});
+if('serviceWorker' in navigator && location.protocol==='https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
 $('#overlay').addEventListener('click',e=>{if(e.target.id==='shade')closeModal()});
 bind();renderHome();
 </script>
