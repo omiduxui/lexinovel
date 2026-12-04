@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LexiNovel</title>
+<meta name="theme-color" content="#0e0f12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%93%96%3C/text%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--bg:#0e0f12;--s1:#16181d;--s2:#1d2027;--bd:#2a2e37;--tx:#e9e7e2;--mu:#8e939d;--ac:#d9b779;--acd:#3a3122;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:640px;margin:0 auto;padding:16px 16px 110px}
+h1{font:600 20px/1 Georgia,"Times New Roman",serif;letter-spacing:.3px;margin:4px 0 14px}
+h1 span{color:var(--ac)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.strip{background:var(--s1);border:1px solid var(--bd);border-radius:16px;padding:14px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.day small{display:block;color:var(--mu);font-size:11px;margin-bottom:6px}
+.dot{width:34px;height:34px;margin:0 auto;border-radius:50%;border:1.5px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--mu)}
+.dot.on{background:var(--ac);border-color:var(--ac);color:#1a1509;font-weight:600}
+.day.today .dot{box-shadow:0 0 0 3px var(--acd)}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.msg{color:var(--mu);font-size:13px;line-height:1.35}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--bd);background:var(--s2);font-weight:500}
+.btn.pri{background:var(--ac);border-color:var(--ac);color:#1a1509}
+.btn.on{border-color:var(--ac);color:var(--ac)}
+.btn:disabled{opacity:.6}
+.tabs{display:flex;gap:6px;margin:16px 0 10px;background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:4px}
+.tab{flex:1;min-height:40px;border:0;border-radius:9px;background:none;color:var(--mu);font-weight:500}
+.tab.on{background:var(--s2);color:var(--tx)}
+.search{width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--bd);background:var(--s1);outline:none}
+.search:focus,.fld:focus{border-color:var(--ac)}
+.meta{display:flex;align-items:center;gap:10px;margin:14px 2px 8px;color:var(--mu);font-size:13px}
+.meta b{color:var(--tx);font:600 17px Georgia,serif}
+.card{background:var(--s1);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:12px}
+.top{display:flex;justify-content:space-between;gap:8px}
+h3{margin:0;font:600 22px/1.25 Georgia,serif;overflow-wrap:anywhere}
+.bk{color:var(--ac);font-size:13px;margin-top:2px}
+.acts{display:flex;gap:2px;flex-shrink:0}
+.ib{width:44px;height:44px;border:0;background:none;border-radius:10px;color:var(--mu);display:flex;align-items:center;justify-content:center;font-size:15px}
+.ib:active{background:var(--s2)}
+.ib.arm{color:#e58f8f;width:auto;padding:0 8px;font-size:13px}
+.sec{margin-top:12px;padding-top:12px;border-top:1px solid var(--bd)}
+.lb{display:flex;align-items:center;justify-content:space-between;color:var(--mu);font-size:11px;text-transform:uppercase;letter-spacing:.8px}
+.sec p{margin:4px 0 0}
+.sent{font:19px/1.65 Georgia,serif}
+.ex{font:17px/1.6 Georgia,serif;color:#cfcdc8}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{background:var(--s2);border:1px solid var(--bd);border-radius:999px;padding:3px 10px;font-size:14px}
+mark{background:var(--acd);color:var(--ac);border-radius:3px;padding:0 1px}
+.tw{color:var(--ac);font-weight:600}
+.bcard{width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;background:var(--s1);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:12px;min-height:64px}
+.bcard strong{font:600 18px Georgia,serif;overflow-wrap:anywhere}
+.cnt{color:var(--ac);font-size:14px;white-space:nowrap;margin-left:12px}
+.empty{text-align:center;color:var(--mu);padding:40px 16px}
+.fab{position:fixed;right:max(16px,calc(50% - 304px));bottom:calc(20px + env(safe-area-inset-bottom,0px));min-height:54px;padding:0 22px;border-radius:27px;box-shadow:0 6px 24px #000a;font-weight:600}
+.sheet{position:fixed;inset:0;background:#000b;display:none;z-index:5;overflow-y:auto}
+.sheet.open{display:block}
+.form{max-width:640px;margin:0 auto;min-height:100%;background:var(--bg);padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px))}
+.form h2{font:600 20px Georgia,serif;margin:0 0 14px}
+label{display:block;color:var(--mu);font-size:12px;text-transform:uppercase;letter-spacing:.8px;margin:14px 0 6px}
+.fld{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--s1);outline:none;min-height:48px}
+textarea.fld{resize:vertical;line-height:1.6}
+#fs{font:19px/1.6 Georgia,serif;min-height:130px;border-color:#4a4030}
+.frow{display:flex;gap:10px;margin-top:20px}
+.frow .btn{flex:1}
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--s2);border:1px solid var(--bd);padding:10px 16px;border-radius:12px;font-size:14px;z-index:9;display:none;max-width:90%;text-align:center}
+.pd{width:18px;height:4px;border-radius:2px;background:var(--bd);margin:6px auto 0}.pd.on{background:#7fb89a}
+.lg{color:var(--mu);font-size:11px;margin-top:8px;text-align:center}
+.srow{flex-wrap:wrap}
+.seg{display:flex;gap:4px;background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:4px;margin-bottom:4px}
+.seg button{flex:1;min-height:40px;border:0;border-radius:9px;background:none;color:var(--mu);font-weight:500}.seg .on{background:var(--s2);color:var(--tx)}
+.now{border-color:var(--ac)}
+.lnk{display:inline-flex;align-items:center;text-decoration:none;color:var(--tx)}
+details summary{cursor:pointer}
+button.chip{color:var(--tx);min-height:36px;cursor:pointer}.lk{color:var(--ac);text-decoration:none}.chip.sel{border-color:var(--ac);color:var(--ac)}
+.foot{display:flex;gap:8px;margin-top:28px}.foot .btn{flex:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Lexi<span>Novel</span></h1>
+  <div class="strip" id="strip"></div>
+  <div class="tabs">
+    <button class="tab on" data-tab="all">All Words</button>
+    <button class="tab" data-tab="lib">Library</button>
+    <button class="tab" data-tab="wk">This Week</button>
+  </div>
+  <input class="search" id="q" type="search" placeholder="Search words, sentences, meanings, books…" autocomplete="off">
+  <div id="main"></div>
+  <div class="foot"><button class="btn" id="exp">Export backup</button><button class="btn" id="impb">Import backup</button><input type="file" id="impf" accept="application/json,.json" hidden></div>
+  <div class="lg">Back up weekly. Import supports Replace or Merge; Replace offers a safety backup first.</div>
+</div>
+<button class="btn pri fab" id="add">+ Add word</button>
+
+<div class="sheet" id="sheet"><div class="form">
+  <h2 id="ft">Add a word</h2>
+  <div class="seg"><button class="on" data-type="book">Book</button><button data-type="podcast">Podcast</button></div>
+  <label for="fb" id="lb">Book Name</label>
+  <input class="fld" id="fb" list="books" placeholder="e.g. Pride and Prejudice" autocomplete="off">
+  <div class="chips" id="bchips"></div><datalist id="books"></datalist>
+  <div id="epw"><label for="fh">Podcast name</label><input class="fld" id="fh" placeholder="e.g. 6 Minute English" autocomplete="off"><label for="fp">Episode title</label><input class="fld" id="fp" autocomplete="off"><label for="fu">Link</label><input class="fld" id="fu" type="url" inputmode="url" placeholder="https://…" autocomplete="off" autocapitalize="off"></div>
+  <label for="fs" id="ls">Exact Sentence from Book</label>
+  <textarea class="fld" id="fs" placeholder="Paste the sentence where you met the word…"></textarea>
+  <label for="fw">Target word or phrase</label>
+  <input class="fld" id="fw" placeholder="The word you want to learn" autocomplete="off" autocapitalize="off">
+  <button class="btn" id="enr" style="width:100%;margin-top:14px">✨ Enrich with context</button>
+  <div id="enrbox" style="display:none;margin-top:10px"><p class="msg">Paste the prompt into any AI chat, then paste its reply here.</p><details><summary class="msg">Show prompt</summary><textarea class="fld" id="epr" rows="5" readonly></textarea></details><textarea class="fld" id="ejs" rows="4" placeholder="Paste the AI reply here…" style="margin-top:8px"></textarea><button class="btn pri" id="eapply" style="width:100%;margin-top:8px">Apply reply</button></div>
+  <label for="fm">Contextual meaning</label>
+  <textarea class="fld" id="fm" rows="3"></textarea>
+  <label for="fy">Synonyms / related words</label>
+  <input class="fld" id="fy" placeholder="comma separated">
+  <label for="fe">Similar example sentence</label>
+  <textarea class="fld" id="fe" rows="3"></textarea>
+  <div class="frow"><button class="btn" id="cancel">Cancel</button><button class="btn pri" id="save">Save</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rx=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const SP='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"/></svg>';
+let S={words:[],log:{},plan:null,books:[],eps:[]},tab='all',book=null,q='',editId=null,arm=null,ren=false,ftype='book',showImp=false,addB=false;
+try{const r=localStorage.getItem('lexinovel');if(r){const p=JSON.parse(r);S.words=p.words||[];S.log=p.log||{};S.last=p.last||'';S.plan=p.plan||null;S.books=p.books||[];S.eps=p.eps||[]}}catch(e){}
+const persist=()=>{try{localStorage.setItem('lexinovel',JSON.stringify(S))}catch(e){toast('Couldn’t save to this browser')}};
+const dk=d=>{d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',2600)}
+
+/* highlighting: target word + search keyword */
+function rich(text,word){
+  text=text||'';const ps=[];if(word)ps.push(rx(word));if(q)ps.push(rx(q));
+  if(!ps.length)return esc(text);
+  const re=new RegExp(ps.map(p=>'('+p+')').join('|'),'gi');
+  let out='',last=0,m;
+  while((m=re.exec(text))){
+    if(!m[0]){re.lastIndex++;continue}
+    const isW=word&&m[1]!==undefined;
+    out+=esc(text.slice(last,m.index))+'<'+(isW?'b class="tw"':'mark')+'>'+esc(m[0])+'</'+(isW?'b':'mark')+'>';
+    last=m.index+m[0].length;
+  }
+  return out+esc(text.slice(last));
+}
+const hl=t=>rich(t,'');
+
+/* reading tracker */
+function strip(){
+  const t=dk();let on=0,h='<div class="days">';
+  for(let i=6;i>=0;i--){
+    const d=new Date();d.setDate(d.getDate()-i);const k=dk(d),e=S.log[k]||{},a=(e.w>0)||e.l;
+    if(a)on++;
+    h+='<div class="day'+(k===t?' today':'')+'"><small>'+d.toLocaleDateString('en-US',{weekday:'short'})+'</small><div class="dot'+(a?' on':'')+'">'+(e.w>0?e.w:(a?'✓':d.getDate()))+'</div><div class="pd'+(e.p?' on':'')+'"></div></div>';
+  }
+  const te=S.log[t]||{},done=(te.w>0)||te.l;
+  const msg=done?'Today is logged. '+on+' of the last 7 days — lovely.':(on?on+' of the last 7 days. A few pages today is plenty.':'A fresh week. A few pages is plenty.');
+  $('#strip').innerHTML=h+'</div><div class="lg">Circle = reading · Bar = podcast</div><div class="srow"><div class="msg">'+msg+'</div><button class="btn'+(te.l?' on':'')+'" id="logb">'+(te.l?'✓ Logged today':'Log Reading Today')+'</button></div>';
+}
+
+/* data helpers */
+const hay=w=>[w.word,w.sentence,w.meaning,w.syn,w.example,w.book,w.ep||'',w.show||''].join('\n').toLowerCase();
+const match=w=>!q||hay(w).includes(q.toLowerCase());
+function booksList(){
+  const m={};
+  S.words.forEach(w=>{const k=w.book.toLowerCase();(m[k]=m[k]||{name:w.book,type:w.type||'book',words:[],last:0});m[k].words.push(w);m[k].last=Math.max(m[k].last,w.created||0)});
+  S.books.forEach(b=>{const k=b.name.toLowerCase();if(!m[k])m[k]={name:b.name,type:b.type||'book',words:[],last:b.created||0}});return Object.values(m).sort((a,b)=>(a.type==='podcast')-(b.type==='podcast')||b.last-a.last);
+}
+const chips=s=>(s||'').split(/[,;]/).map(x=>x.trim()).filter(Boolean);
+
+function card(w){
+  const del=arm===w.id;
+  return '<article class="card"><div class="top"><div><h3>'+hl(w.word)+'</h3><div class="bk">'+(w.type==='podcast'?'🎧 ':'')+hl(w.book)+(w.show?' · '+hl(w.show):'')+(w.ep?' — '+hl(w.ep):'')+(w.url&&w.url.indexOf('http')===0?' <a class="lk" href="'+esc(w.url)+'" target="_blank" rel="noopener noreferrer">Open ↗</a>':'')+'</div></div><div class="acts">'
+  +'<button class="ib" data-say="word" data-id="'+w.id+'" aria-label="Pronounce word">'+SP+'</button>'
+  +'<button class="ib" data-edit="'+w.id+'" aria-label="Edit">✎</button>'
+  +'<button class="ib'+(del?' arm':'')+'" data-del="'+w.id+'" aria-label="Delete">'+(del?'Delete?':'✕')+'</button></div></div>'
+  +(w.sentence?'<div class="sec"><div class="lb">'+(w.type==='podcast'?'Heard in the podcast':'From the book')+'<button class="ib" style="width:36px;height:36px" data-say="sentence" data-id="'+w.id+'" aria-label="Read sentence">'+SP+'</button></div><p class="sent">'+rich(w.sentence,w.word)+'</p></div>':'')
+  +(w.meaning?'<div class="sec"><div class="lb">Meaning in this scene</div><p>'+hl(w.meaning)+'</p></div>':'')
+  +(chips(w.syn).length?'<div class="sec"><div class="lb">Related words</div><div class="chips">'+chips(w.syn).map(c=>'<span class="chip">'+hl(c)+'</span>').join('')+'</div></div>':'')
+  +(w.example?'<div class="sec"><div class="lb">Similar sentence<button class="ib" style="width:36px;height:36px" data-say="example" data-id="'+w.id+'" aria-label="Read example">'+SP+'</button></div><p class="ex">'+rich(w.example,w.word)+'</p></div>':'')
+  +'</article>';
+}
+function list(ws){
+  ws=ws.filter(match).sort((a,b)=>(b.created||0)-(a.created||0));
+  if(!ws.length)return '<div class="empty">'+(q?'No matches for “'+esc(q)+'”.':'No words here yet. Tap “Add word” when a novel hands you a new one.')+'</div>';
+  return ws.map(card).join('');
+}
+function render(){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.tab===tab));
+  let h='';$('#q').style.display=tab==='wk'?'none':'';if(tab==='wk'){$('#main').innerHTML=weekHTML();return}
+  if(tab==='all'){
+    const n=S.words.filter(match).length;
+    h='<div class="meta">'+n+' word'+(n===1?'':'s')+(q?' found':'')+'</div>'+list(S.words);
+  }else if(book){
+    const ws=S.words.filter(w=>w.book.toLowerCase()===book.toLowerCase());
+    const bn=(booksList().find(b=>b.name.toLowerCase()===book.toLowerCase())||{name:''}).name;if(!bn){book=null;return render()}
+    h=(ren?'<div class="meta"><input class="fld" id="rn" value="'+esc(bn)+'"><button class="btn pri" data-rensave="1">Save</button></div>':'<div class="meta"><button class="btn" data-back="1">← Library</button><b>'+esc(bn)+'</b><span>'+ws.length+'</span><button class="btn pri" style="margin-left:auto" data-addw="1">+ Word</button><button class="ib" data-ren="1" aria-label="Rename book">✎</button></div>')+epsHTML(bn)+list(ws);
+  }else{
+    const bs=booksList().filter(b=>!q||b.name.toLowerCase().includes(q.toLowerCase())||b.words.some(match));
+    h=bs.length?bs.map((b,i)=>(i===0||bs[i-1].type!==b.type?'<div class="meta">'+(b.type==='podcast'?'🎧 Podcast topics':'📖 Books')+'</div>':'')+'<button class="bcard" data-book="'+esc(b.name)+'"><strong>'+hl(b.name)+'</strong><span class="cnt">'+b.words.length+' word'+(b.words.length===1?'':'s')+' ›</span></button>').join(''):'<div class="empty">'+(q?'No books match “'+esc(q)+'”.':'Add your first book to begin. Then add the words you meet on each page.')+'</div>';
+  }
+  if(tab==='lib'&&!book)h=addBookHTML()+h;$('#main').innerHTML=h;if(addB){const r=$('#nb');if(r)r.focus()}
+}
+
+/* audio */
+function say(t){
+  if(!t)return;
+  if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined'){toast('Audio isn’t available on this device');return}
+  try{
+    speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;
+    const v=speechSynthesis.getVoices().find(v=>/^en[-_]/i.test(v.lang));if(v)u.voice=v;
+    u.onerror=e=>{if(e.error!=='canceled'&&e.error!=='interrupted')toast('Couldn’t play audio here')};
+    speechSynthesis.speak(u);
+  }catch(e){toast('Couldn’t play audio here')}
+}
+
+/* form */
+function openForm(id,pre){
+  editId=id||null;const w=S.words.find(x=>x.id===id)||{};ftype=w.type||(pre&&pre.type)||'book';setType();
+  $('#ft').textContent=id?'Edit word':'Add a word';
+  $('#fb').value=w.book||(pre&&pre.book)||(id?'':ftype==='book'?((tab==='lib'&&book)||S.last||''):'');
+  $('#fp').value=w.ep||(pre&&pre.ep)||'';$('#fh').value=w.show||(pre&&pre.show)||'';$('#fu').value=w.url||(pre&&pre.url)||'';$('#fs').value=w.sentence||'';$('#fw').value=w.word||'';$('#fm').value=w.meaning||'';$('#fy').value=w.syn||'';$('#fe').value=w.example||'';
+  $('#books').innerHTML=booksList().map(b=>'<option value="'+esc(b.name)+'">').join('');
+  $('#sheet').classList.add('open');$('#sheet').scrollTop=0;chipsRender();
+}
+const closeForm=()=>$('#sheet').classList.remove('open');
+function saveForm(){
+  const book_=$('#fb').value.trim(),word=$('#fw').value.trim();
+  if(!book_){toast('Please add the '+(ftype==='podcast'?'topic':'book name'));$('#fb').focus();return}
+  if(!word){toast('Please add the word or phrase');$('#fw').focus();return}
+  const ex=booksList().find(b=>b.name.toLowerCase()===book_.toLowerCase());
+  const d={type:ftype,ep:ftype==='podcast'?$('#fp').value.trim():'',show:ftype==='podcast'?$('#fh').value.trim():'',url:ftype==='podcast'?fixUrl($('#fu').value.trim()):'',book:ex?ex.name:book_,word,sentence:$('#fs').value.trim(),meaning:$('#fm').value.trim(),syn:$('#fy').value.trim(),example:$('#fe').value.trim()};
+  if(!S.books.some(b=>b.name.toLowerCase()===d.book.toLowerCase()))S.books.push({name:d.book,type:ftype,created:Date.now()});
+  if(ftype==='podcast'&&(d.show||d.ep||d.url))upEp(d.book,d.show,d.ep,d.url);
+  if(editId){Object.assign(S.words.find(x=>x.id===editId),d)}
+  else{
+    S.words.push(Object.assign({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),created:Date.now()},d));
+    if(ftype==='book'){const k=dk();S.log[k]=S.log[k]||{};S.log[k].w=(S.log[k].w||0)+1}
+  }
+  if(ftype==='book')S.last=d.book;persist();closeForm();strip();render();
+}
+async function enrich(){
+  const word=$('#fw').value.trim(),sent=$('#fs').value.trim(),b=$('#fb').value.trim();
+  if(!word||!sent){toast('Add the word and the exact sentence first');return}
+  const prompt='You help someone learn English vocabulary while reading novels. Write in English only. Never translate into or use any other language or script.\nSource: '+b+'\nTarget word or phrase: '+word+'\nExact sentence: '+sent+'\n\nReply with ONLY a JSON object, no markdown, in this shape:\n{"meaning":"one or two plain-English sentences explaining what the target means in this exact sentence and scene","synonyms":["3 to 5 English synonyms or related words"],"example":"one new original English sentence using the target in a relatable everyday context"}';
+  $('#enrbox').style.display='block';$('#epr').value=prompt;
+  try{await navigator.clipboard.writeText(prompt);toast('Prompt copied. Paste it into any AI chat.')}
+  catch(e){const d=document.querySelector('#enrbox details');if(d)d.open=true;$('#epr').focus();$('#epr').select();toast('Select and copy the prompt')}
+}
+function applyEnrich(){
+  const raw=($('#ejs').value||'').replace(/```json|```/g,'');
+  try{
+    const j=JSON.parse(raw.slice(raw.indexOf('{'),raw.lastIndexOf('}')+1));
+    $('#fm').value=String(j.meaning||'');
+    $('#fy').value=Array.isArray(j.synonyms)?j.synonyms.join(', '):String(j.synonyms||'');
+    $('#fe').value=String(j.example||'');
+    $('#enrbox').style.display='none';$('#ejs').value='';
+  }catch(e){toast('Couldn’t read that. Ask the AI to reply with only the JSON.')}
+}
+
+/* backup and restore */
+function jalaliStamp(date=new Date()){
+  try{return new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn',{year:'numeric',month:'2-digit',day:'2-digit'}).format(date).replace(/[\/]/g,'-').replace(/\s/g,'')}
+  catch(e){return dk(date)}
+}
+function exportData(){
+  try{
+    const blob=new Blob([JSON.stringify({app:'lexinovel',v:2,exported:new Date().toISOString(),data:S},null,2)],{type:'application/json'});
+    const a=document.createElement('a');const url=URL.createObjectURL(blob);
+    a.href=url;a.download='lexinovel-backup-'+jalaliStamp()+'.json';
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
+    S.lastBackup=Date.now();S.lastReminderAt=0;persist();
+    toast('Backup downloaded successfully');
+  }catch(e){toast('Couldn’t create the backup')}
+}
+function validBackup(d){
+  return !!d&&typeof d==='object'&&Array.isArray(d.words)&&
+    (d.log===undefined||typeof d.log==='object')&&
+    (d.books===undefined||Array.isArray(d.books))&&
+    (d.eps===undefined||Array.isArray(d.eps));
+}
+function normalizeBackup(j){
+  if(j&&j.data&&validBackup(j.data))return j.data;
+  if(validBackup(j))return j;
+  throw new Error('Invalid LexiNovel backup');
+}
+function mergeUnique(current,incoming,keyFn){
+  const out=current.slice(),seen=new Set(current.map(keyFn));
+  incoming.forEach(item=>{const key=keyFn(item);if(!seen.has(key)){out.push(item);seen.add(key)}});
+  return out;
+}
+function mergeBackup(d){
+  S.words=mergeUnique(S.words,d.words||[],x=>x.id?String(x.id):[x.type,x.book,x.word,x.sentence,x.created].join('|').toLowerCase());
+  S.books=mergeUnique(S.books,d.books||[],x=>(x.name||'').trim().toLowerCase());
+  S.eps=mergeUnique(S.eps,d.eps||[],x=>[x.topic,x.show,x.ep,x.url].join('|').toLowerCase());
+  S.log=Object.assign({},d.log||{},S.log||{});
+  if(d.plan&&!S.plan)S.plan=d.plan;
+  if(!S.last&&d.last)S.last=d.last;
+}
+function importData(file){
+  if(!file)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const j=JSON.parse(r.result),d=normalizeBackup(j);
+      const counts={
+        words:(d.words||[]).length,books:(d.books||[]).length,
+        podcasts:(d.eps||[]).length,days:Object.keys(d.log||{}).length
+      };
+      const summary='Backup contents:\\n'+counts.books+' books\\n'+counts.words+' vocabulary entries\\n'+counts.podcasts+' podcast episodes\\n'+counts.days+' reading-log dates\\n\\nChoose OK to REPLACE your current data, or Cancel to choose MERGE.';
+      const replace=window.confirm(summary+'\\n\\nOK = Replace · Cancel = More options');
+      if(replace){
+        const backupNow=window.confirm('Before replacing, download a backup of your current data? Recommended.\\n\\nOK = Download current backup first\\nCancel = Continue without it');
+        if(backupNow)exportData();
+        if(!window.confirm('Final confirmation: replace all current LexiNovel data with this backup?'))return;
+        S={words:d.words||[],log:d.log||{},plan:d.plan||null,books:d.books||[],eps:d.eps||[],last:d.last||'',lastBackup:S.lastBackup||0,lastReminderAt:0,firstOpened:S.firstOpened||Date.now()};
+        persist();strip();render();toast('Backup restored successfully');return;
+      }
+      const merge=window.confirm('Merge this backup into your current data?\\n\\nExisting entries are kept. Duplicate words, books and podcast episodes are skipped. Reading-log dates from the backup are added only when that date is not already present.');
+      if(!merge)return;
+      mergeBackup(d);persist();strip();render();toast('Backup merged successfully');
+    }catch(e){toast('Invalid or unsupported LexiNovel backup file')}
+  };
+  r.onerror=()=>toast('Couldn’t read that file');
+  r.readAsText(file);
+}
+function checkBackupReminder(){
+  const now=Date.now();
+  if(!S.firstOpened){S.firstOpened=now;persist();return}
+  const reference=Number(S.lastBackup)||Number(S.firstOpened);
+  const week=7*24*60*60*1000;
+  if(now-reference>=week&&(!S.lastReminderAt||now-S.lastReminderAt>week)){
+    S.lastReminderAt=now;persist();
+    setTimeout(()=>{
+      if(window.confirm('It’s been a week since your last LexiNovel backup. Download a backup now?'))exportData();
+    },900);
+  }
+}
+/* episodes */
+const fixUrl=u=>u&&u.indexOf('http')!==0?'https://'+u:u;
+function upEp(topic,show,ep,url){
+  show=show||'';ep=ep||'';url=url||'';
+  const e=S.eps.find(x=>x.topic.toLowerCase()===topic.toLowerCase()&&(x.url&&url?x.url===url:(x.show||'').toLowerCase()===show.toLowerCase()&&(x.ep||'').toLowerCase()===ep.toLowerCase()));
+  if(e){e.show=show||e.show;e.ep=ep||e.ep;e.url=url||e.url}else S.eps.push({topic,show,ep,url,created:Date.now()});
+}
+function epsHTML(t){
+  const es=S.eps.filter(e=>e.topic.toLowerCase()===t.toLowerCase());
+  if(!es.length)return '';
+  return '<div class="lb" style="margin:6px 2px 8px">Episodes</div>'+es.map(e=>'<div class="card" style="padding:12px 14px"><div class="top"><div style="min-width:0"><div class="bk" style="margin:0">'+esc(e.show)+'</div><div class="ex" style="font-size:16px">'+esc(e.ep)+'</div></div><div class="acts">'+(e.url&&e.url.indexOf('http')===0?'<a class="ib lk" href="'+esc(e.url)+'" target="_blank" rel="noopener noreferrer" aria-label="Open episode">↗</a>':'')+'<button class="ib" data-epw="'+S.eps.indexOf(e)+'" aria-label="Add a word from this episode">+</button></div></div></div>').join('')+'<div class="lb" style="margin:14px 2px 8px">Words</div>';
+}
+
+/* books */
+function addBookHTML(){
+  if(!addB&&booksList().length)return '<div class="srow" style="margin:0 0 12px;gap:8px"><button class="btn pri" data-addbook="book" style="flex:1">+ Add book</button><button class="btn" data-addbook="podcast" style="flex:1">+ Podcast topic</button></div>';
+  return '<div class="card"><label for="nb" style="margin-top:0">'+(addB==='podcast'?'Podcast topic':'Book title')+'</label><input class="fld" id="nb" placeholder="e.g. Dune" autocomplete="off"><div class="frow"><button class="btn pri" data-savebook="1">Add</button>'+(addB?'<button class="btn" data-cancelbook="1">Cancel</button>':'')+'</div></div>';
+}
+function saveBook(){
+  const n=($('#nb').value||'').trim();
+  if(!n){toast('Type a name first');return}
+  const ex=booksList().find(b=>b.name.toLowerCase()===n.toLowerCase());
+  if(!ex)S.books.push({name:n,type:addB==='podcast'?'podcast':'book',created:Date.now()});
+  if(addB!=='podcast')S.last=ex?ex.name:n;book=ex?ex.name:n;addB=false;persist();render();window.scrollTo(0,0);
+}
+function chipsRender(){
+  const c=$('#bchips');if(!c)return;
+  const ft=ftype;
+  const v=$('#fb').value.trim().toLowerCase();
+  c.innerHTML=booksList().filter(b=>b.type===ft).map(b=>'<button type="button" class="chip'+(b.name.toLowerCase()===v?' sel':'')+'" data-pick="'+esc(b.name)+'">'+esc(b.name)+'</button>').join('');
+}
+
+/* podcasts */
+const PROMPT=`I'm an intermediate English learner. Using web search, pick ONE interesting topic for this week, then find 7 REAL, short English podcast episodes (5-15 minutes) on it, one for each day. Only include episodes you actually found and can link to. Reply with ONLY a JSON code block, nothing else, in this shape:\n{"topic":"...","days":[{"show":"podcast name","episode":"episode title","url":"https://...","why":"one sentence on how it fits the topic"}]}\nExactly 7 items in days.`;
+function setType(){
+  document.querySelectorAll('[data-type]').forEach(b=>b.classList.toggle('on',b.dataset.type===ftype));
+  const p=ftype==='podcast';chipsRender();
+  $('#lb').textContent=p?'Podcast Topic':'Book Name';$('#epw').style.display=p?'':'none';$('#fb').placeholder=p?'e.g. Sleep and the brain':'e.g. Pride and Prejudice';
+  $('#ls').textContent=p?'Phrase You Heard':'Exact Sentence from Book';
+  $('#fs').placeholder=p?'The sentence or phrase where you heard the word…':'Paste the sentence where you met the word…';
+}
+function dayKey(i){const[y,m,d]=S.plan.start.split('-').map(Number);return dk(new Date(y,m-1,d+i))}
+function weekHTML(){
+  const p=S.plan,t=dk();let h='';
+  if(!p||showImp){
+    return '<div class="card"><h3>'+(p?'New weekly plan':'Weekly podcast plan')+'</h3><p class="msg" style="margin-top:8px">1. Copy the prompt. 2. Paste it into a Claude chat with web search on. 3. Paste Claude’s reply below.</p><div class="srow"><button class="btn" data-copyp="1">Copy weekly prompt</button></div><details><summary class="msg" style="margin-top:10px">Show prompt</summary><textarea class="fld" id="pt" rows="6" readonly>'+esc(PROMPT)+'</textarea></details><label for="imp">Claude’s reply</label><textarea class="fld" id="imp" rows="5" placeholder="Paste the JSON here…"></textarea><div class="frow"><button class="btn pri" data-import="1">Import weekly plan</button>'+(p?'<button class="btn" data-cancelimp="1">Cancel</button>':'')+'</div></div>';
+  }
+  h+='<div class="meta"><b>'+esc(p.topic)+'</b><button class="btn" style="margin-left:auto" data-newplan="1">New week</button></div>';
+  p.days.forEach((d,i)=>{
+    const k=dayKey(i),[y,m,dd]=k.split('-').map(Number);
+    const lab=new Date(y,m-1,dd).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});
+    h+='<article class="card'+(k===t?' now':'')+'"><div class="lb"><span>'+lab+(k===t?' · Today':'')+'</span></div><h3 style="font-size:19px;margin-top:4px">'+esc(d.show)+'</h3><p class="ex" style="margin:4px 0">'+esc(d.episode)+'</p><p class="msg">'+esc(d.why)+'</p><div class="srow">'+(d.url.indexOf('http')===0?'<a class="btn lnk" href="'+esc(d.url)+'" target="_blank" rel="noopener noreferrer">Open ↗</a>':'')+'<button class="btn'+(d.done?' on':'')+'" data-done="'+i+'">'+(d.done?'✓ Listened':'Mark listened')+'</button><button class="btn" data-pw="'+i+'">+ Words</button></div></article>';
+  });
+  return h;
+}
+function importPlan(){
+  const raw=($('#imp').value||'').replace(/```json|```/g,'');
+  try{
+    const j=JSON.parse(raw.slice(raw.indexOf('{'),raw.lastIndexOf('}')+1));
+    const days=(j.days||[]).slice(0,7).map(d=>({show:String(d.show||''),episode:String(d.episode||''),url:String(d.url||''),why:String(d.why||''),done:false}));
+    if(!j.topic||!days.length)throw new Error('bad');
+    const tn=String(j.topic);if(!S.books.some(b=>b.name.toLowerCase()===tn.toLowerCase()))S.books.push({name:tn,type:'podcast',created:Date.now()});days.forEach(d=>upEp(tn,d.show,d.episode,d.url));S.plan={topic:tn,start:dk(),days};showImp=false;persist();render();
+  }catch(e){toast('Couldn’t read that. Ask Claude to reply with only the JSON.')}
+}
+async function copyPrompt(){
+  try{await navigator.clipboard.writeText(PROMPT);toast('Prompt copied')}
+  catch(e){const d=document.querySelector('details');if(d)d.open=true;const t=$('#pt');if(t){t.focus();t.select()}toast('Select and copy the prompt')}
+}
+
+/* events */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.tab){tab=t.dataset.tab;book=null;arm=null;ren=false;showImp=false;addB=false;render()}
+  else if(t.dataset.type){ftype=t.dataset.type;setType()}
+  else if(t.dataset.epw!==undefined){const e=S.eps[+t.dataset.epw];openForm(null,{type:'podcast',book:e.topic,show:e.show,ep:e.ep,url:e.url})}
+  else if(t.dataset.addbook){addB=t.dataset.addbook;render()}
+  else if(t.dataset.savebook)saveBook();
+  else if(t.dataset.cancelbook){addB=false;render()}
+  else if(t.dataset.addw){const g=booksList().find(b=>b.name.toLowerCase()===book.toLowerCase());openForm(null,{type:g?g.type:'book',book:book})}
+  else if(t.dataset.pick!==undefined){$('#fb').value=t.dataset.pick;chipsRender()}
+  else if(t.dataset.copyp)copyPrompt();
+  else if(t.dataset.import)importPlan();
+  else if(t.dataset.newplan){showImp=true;render()}
+  else if(t.dataset.cancelimp){showImp=false;render()}
+  else if(t.dataset.done!==undefined){const i=+t.dataset.done,d=S.plan.days[i];d.done=!d.done;const k=dayKey(i);S.log[k]=S.log[k]||{};S.log[k].p=d.done;persist();strip();render()}
+  else if(t.dataset.pw!==undefined){const d=S.plan.days[+t.dataset.pw];openForm(null,{type:'podcast',book:S.plan.topic,show:d.show,ep:d.episode,url:d.url})}
+  else if(t.id==='logb'){const k=dk();S.log[k]=S.log[k]||{};S.log[k].l=!S.log[k].l;persist();strip()}
+  else if(t.dataset.book){book=t.dataset.book;S.last=book;persist();render();window.scrollTo(0,0)}
+  else if(t.dataset.back){book=null;ren=false;render()}
+  else if(t.dataset.ren){ren=true;render();const r=$('#rn');if(r){r.focus();r.select()}}
+  else if(t.dataset.rensave){
+    const n=($('#rn').value||'').trim();ren=false;
+    if(n&&n!==book){const old=book.toLowerCase();S.words.forEach(w=>{if(w.book.toLowerCase()===old)w.book=n});S.books.forEach(b=>{if(b.name.toLowerCase()===old)b.name=n});S.eps.forEach(e=>{if(e.topic.toLowerCase()===old)e.topic=n});if((S.last||'').toLowerCase()===old)S.last=n;book=n;persist()}
+    render();
+  }
+  else if(t.dataset.say){const w=S.words.find(x=>x.id===t.dataset.id);if(w)say(w[t.dataset.say])}
+  else if(t.dataset.edit)openForm(t.dataset.edit);
+  else if(t.dataset.del){
+    const id=t.dataset.del;
+    if(arm===id){S.words=S.words.filter(x=>x.id!==id);arm=null;persist();render()}
+    else{arm=id;render();setTimeout(()=>{if(arm===id){arm=null;render()}},3000)}
+  }
+});
+$('#add').onclick=()=>{if(!booksList().some(b=>b.type==='book')){tab='lib';book=null;addB=true;render();toast('Add your book first');window.scrollTo(0,0);return}openForm()};
+$('#fb').onfocus=e=>e.target.select();
+$('#fb').oninput=chipsRender;
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='nb')saveBook()});
+$('#cancel').onclick=closeForm;$('#save').onclick=saveForm;$('#enr').onclick=enrich;$('#eapply').onclick=applyEnrich;$('#exp').onclick=exportData;$('#impb').onclick=()=>$('#impf').click();$('#impf').onchange=e=>{importData(e.target.files[0]);e.target.value=''};
+$('#q').oninput=e=>{q=e.target.value.trim();render()};
+strip();render();checkBackupReminder();
+</script>
+</body>
+</html>
